@@ -13,7 +13,24 @@
   self.dependencyProvider = [RCTAppDependencyProvider new];
   self.initialProps = @{};
   self.automaticallyLoadReactNativeWindow = NO;
-  return [super application:application didFinishLaunchingWithOptions:launchOptions];
+  BOOL launched = [super application:application didFinishLaunchingWithOptions:launchOptions];
+  // A background launch connects no scene, so React Native (and the SDK init in JS) starts here.
+  if (launchOptions[UIApplicationLaunchOptionsLocationKey] || launchOptions[UIApplicationLaunchOptionsRemoteNotificationKey]) {
+    [self startReactNativeWithLaunchOptions:launchOptions];
+  }
+  return launched;
+}
+
+- (UIViewController *)startReactNativeWithLaunchOptions:(NSDictionary *)launchOptions
+{
+  if (!_reactRootViewController) {
+    UIView *rootView = [self.rootViewFactory viewWithModuleName:self.moduleName
+                                              initialProperties:self.initialProps
+                                                  launchOptions:launchOptions];
+    _reactRootViewController = [self createRootViewController];
+    [self setRootView:rootView toRootViewController:_reactRootViewController];
+  }
+  return _reactRootViewController;
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
