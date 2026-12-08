@@ -1,9 +1,7 @@
 #import "AppDelegate.h"
 
 #import <React/RCTBundleURLProvider.h>
-#import <React/RCTLinkingManager.h>
 #import <ReactAppDependencyProvider/RCTAppDependencyProvider.h>
-#import <InsiderMobile/Insider.h>
 
 @implementation AppDelegate
 
@@ -14,6 +12,7 @@
   // https://reactnative.dev/blog/2025/01/21/version-0.77#rctappdependencyprovider
   self.dependencyProvider = [RCTAppDependencyProvider new];
   self.initialProps = @{};
+  self.automaticallyLoadReactNativeWindow = NO;
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }
 
@@ -39,25 +38,6 @@
 - (BOOL)concurrentRootEnabled
 {
   return true;
-}
-
-- (BOOL)application:(UIApplication *)application
-   openURL:(NSURL *)url
-   options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options
-{
-  if ([[url scheme] containsString:@"insider"]) {
-      [Insider handleUrl:url];
-  }
-  
-  return [RCTLinkingManager application:application openURL:url options:options];
-}
-
-
-- (BOOL)application:(UIApplication *)application continueUserActivity:(nonnull NSUserActivity *)userActivity
- restorationHandler:(nonnull void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler
-{
-  [Insider handleUniversalLink:userActivity];
-  return [RCTLinkingManager application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
 }
 
 @end
