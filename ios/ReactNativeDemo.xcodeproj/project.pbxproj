@@ -12,6 +12,7 @@
 		3BB970ACBD2687B99CDD1992 /* Pods_InsiderNotificationContent.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC305E41CD7407B2E8F1959C /* Pods_InsiderNotificationContent.framework */; };
 		55CB974DA11BBF9242DE38D1 /* Pods_ReactNativeDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6DEC10ED159A1B054669C2F2 /* Pods_ReactNativeDemo.framework */; };
 		630BF0672DA41CA500C29361 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 630BF0612DA41C5100C29361 /* AppDelegate.mm */; };
+		A1B2C3D42F00000100000003 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F00000100000002 /* SceneDelegate.m */; };
 		630BF0692DA41CAC00C29361 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 630BF0622DA41C6900C29361 /* Images.xcassets */; };
 		630BF06A2DA41CB000C29361 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 630BF0642DA41C6900C29361 /* LaunchScreen.storyboard */; };
 		630BF06B2DA41F8100C29361 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 630BF0652DA41C6900C29361 /* PrivacyInfo.xcprivacy */; };
@@ -75,6 +76,8 @@
 		630BF05F2DA41C2700C29361 /* ReactNativeDemo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReactNativeDemo.entitlements; sourceTree = "<group>"; };
 		630BF0602DA41C5100C29361 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		630BF0612DA41C5100C29361 /* AppDelegate.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
+		A1B2C3D42F00000100000001 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		A1B2C3D42F00000100000002 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		630BF0622DA41C6900C29361 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		630BF0632DA41C6900C29361 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		630BF0642DA41C6900C29361 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -157,6 +160,8 @@
 				630BF06E2DA4261500C29361 /* main.m */,
 				630BF0602DA41C5100C29361 /* AppDelegate.h */,
 				630BF0612DA41C5100C29361 /* AppDelegate.mm */,
+				A1B2C3D42F00000100000001 /* SceneDelegate.h */,
+				A1B2C3D42F00000100000002 /* SceneDelegate.m */,
 				630BF0622DA41C6900C29361 /* Images.xcassets */,
 				630BF0632DA41C6900C29361 /* Info.plist */,
 				630BF0642DA41C6900C29361 /* LaunchScreen.storyboard */,
@@ -587,6 +592,7 @@
 			files = (
 				630BF06F2DA4261500C29361 /* main.m in Sources */,
 				630BF0672DA41CA500C29361 /* AppDelegate.mm in Sources */,
+				A1B2C3D42F00000100000003 /* SceneDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

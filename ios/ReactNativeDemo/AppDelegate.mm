@@ -1,9 +1,7 @@
 #import "AppDelegate.h"
 
 #import <React/RCTBundleURLProvider.h>
-#import <React/RCTLinkingManager.h>
 #import <ReactAppDependencyProvider/RCTAppDependencyProvider.h>
-#import <InsiderMobile/Insider.h>
 
 @implementation AppDelegate
 
@@ -14,7 +12,25 @@
   // https://reactnative.dev/blog/2025/01/21/version-0.77#rctappdependencyprovider
   self.dependencyProvider = [RCTAppDependencyProvider new];
   self.initialProps = @{};
-  return [super application:application didFinishLaunchingWithOptions:launchOptions];
+  self.automaticallyLoadReactNativeWindow = NO;
+  BOOL launched = [super application:application didFinishLaunchingWithOptions:launchOptions];
+  // A background launch connects no scene, so React Native (and the SDK init in JS) starts here.
+  if (launchOptions[UIApplicationLaunchOptionsLocationKey] || launchOptions[UIApplicationLaunchOptionsRemoteNotificationKey]) {
+    [self startReactNativeWithLaunchOptions:launchOptions];
+  }
+  return launched;
+}
+
+- (UIViewController *)startReactNativeWithLaunchOptions:(NSDictionary *)launchOptions
+{
+  if (!_reactRootViewController) {
+    UIView *rootView = [self.rootViewFactory viewWithModuleName:self.moduleName
+                                              initialProperties:self.initialProps
+                                                  launchOptions:launchOptions];
+    _reactRootViewController = [self createRootViewController];
+    [self setRootView:rootView toRootViewController:_reactRootViewController];
+  }
+  return _reactRootViewController;
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
@@ -39,25 +55,6 @@
 - (BOOL)concurrentRootEnabled
 {
   return true;
-}
-
-- (BOOL)application:(UIApplication *)application
-   openURL:(NSURL *)url
-   options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options
-{
-  if ([[url scheme] containsString:@"insider"]) {
-      [Insider handleUrl:url];
-  }
-  
-  return [RCTLinkingManager application:application openURL:url options:options];
-}
-
-
-- (BOOL)application:(UIApplication *)application continueUserActivity:(nonnull NSUserActivity *)userActivity
- restorationHandler:(nonnull void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler
-{
-  [Insider handleUniversalLink:userActivity];
-  return [RCTLinkingManager application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
 }
 
 @end
