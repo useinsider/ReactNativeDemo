@@ -44,7 +44,7 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 
 ### iOS
 
-1. Go to the iOS folder with terminal and run the `pod install` command.
+1. Go to the iOS folder with terminal and run the `pod install` command. The Insider iOS SDK comes from the [Insider-iOS-SDK](https://github.com/useinsider/Insider-iOS-SDK) Swift package: `pod install` links it into the app and both notification extensions, so the extensions need no pods in the `Podfile`.
 2. Open XCode and check the app group and bundle identifier for all targets.
 3. Replace `insider` URL type in main target Info -> URL Types with your partner name. (This step is important to add test device with QR or Email in the panel.)
 4. Change the app group value in `InsiderNotificationService/NotificationService.swift` and `InsiderNotificationContent/NotificationViewController.swift` files.
