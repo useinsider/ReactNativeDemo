@@ -7,7 +7,7 @@ import UserNotifications
 import InsiderMobileAdvancedNotification
 
 // FIXME-INSIDER: Please change with your app group.
-private let appGroup = "group.com.useinsider.reactnativedemo"
+private let appGroup = "group.com.useinsider.mobile-ios"
 
 final class NotificationService: UNNotificationServiceExtension {
 

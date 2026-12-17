@@ -101,7 +101,7 @@ const initInsider = async () => {
 
   Insider.init(
     partnerName,
-    "group.com.useinsider.reactnativedemo",
+    "group.com.useinsider.mobile-ios",
     (type: number, data: unknown) => {
       switch (type) {
         case InsiderCallbackType.NOTIFICATION_OPEN:

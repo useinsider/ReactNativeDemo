@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
-const APP_GROUP = 'group.com.useinsider.reactnativedemo';
+const APP_GROUP = 'group.com.useinsider.mobile-ios';
 
 const FILES_DECLARING_APP_GROUP = [
   'App.tsx',
