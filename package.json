@@ -3,13 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "preandroid": "npm run insider:config",
     "android": "react-native run-android",
+    "preios": "npm run insider:config",
     "ios": "react-native run-ios",
     "lint": "eslint .",
+    "prestart": "npm run insider:config",
     "start": "react-native start",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "sync": "npm install \"$(npm pack ../../SDK/react-native-insider)\""
+    "sync": "npm install \"$(npm pack ../../SDK/react-native-insider)\"",
+    "insider:config": "node scripts/insider-config.js",
+    "postinstall": "npm run insider:config"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^3.1.1",

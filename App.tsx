@@ -39,6 +39,7 @@ import AppCards from "./src/insider/AppCards";
 import ContentOptimizer from "./src/insider/ContentOptimizer";
 import AppFrames from "./src/insider/AppFrames";
 import ReinitWithPartnerName from "./src/insider/ReinitWithPartnerName";
+import { INSIDER_PARTNER } from "./src/insider/config.generated";
 import BlockInApps from "./src/insider/BlockInApps";
 import InAppMethods from "./src/insider/InAppMethods";
 import PushMethods from "./src/insider/PushMethods";
@@ -89,8 +90,8 @@ async function requestLocationPermission() {
 }
 
 const initInsider = async () => {
-  // FIXME-INSIDER: Please change with your partner name and app group.
-  let partnerName = "your_partner_name";
+  // FIXME-INSIDER: Please change with your partner name and app group, or set INSIDER_PARTNER (see README).
+  let partnerName = INSIDER_PARTNER || "your_partner_name";
   let storedPartnerName = await AsyncStorage.getItem('insider_partner_name');
 
   if (storedPartnerName !== null) {
