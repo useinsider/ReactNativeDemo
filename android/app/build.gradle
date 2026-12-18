@@ -72,6 +72,12 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+def insiderProperties = new Properties()
+def insiderPropertiesFile = rootProject.file('insider.properties')
+if (insiderPropertiesFile.exists()) {
+    insiderPropertiesFile.withInputStream { insiderProperties.load(it) }
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -85,8 +91,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-        // FIXME-INSIDER: Please change with your partner name.
-        manifestPlaceholders = ['partner': 'your_partner_name']
+        // FIXME-INSIDER: Please change with your partner name, or set INSIDER_PARTNER (see README).
+        manifestPlaceholders = ['partner': insiderProperties.getProperty('INSIDER_PARTNER') ?: 'your_partner_name']
     }
     signingConfigs {
         release {

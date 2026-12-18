@@ -75,6 +75,7 @@
 		13B07F961A680F5B00A75B9A /* ReactNativeDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReactNativeDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1B74711A6AC358138083A392 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		38FC931C0110A3F6466B9221 /* Kufam-Medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "../../assets/fonts/Kufam-Medium.ttf"; sourceTree = "<group>"; };
+		431ACADA3003A7B8F414C521 /* Insider.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Insider.xcconfig; sourceTree = "<group>"; };
 		630BF05F2DA41C2700C29361 /* ReactNativeDemo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReactNativeDemo.entitlements; sourceTree = "<group>"; };
 		630BF0602DA41C5100C29361 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		630BF0612DA41C5100C29361 /* AppDelegate.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
@@ -188,6 +189,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				431ACADA3003A7B8F414C521 /* Insider.xcconfig */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -787,6 +789,7 @@
 		};
 		83CBBA201A601CBA00E9B192 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 431ACADA3003A7B8F414C521 /* Insider.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CC = "";
@@ -908,6 +911,7 @@
 		};
 		83CBBA211A601CBA00E9B192 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 431ACADA3003A7B8F414C521 /* Insider.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CC = "";

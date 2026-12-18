@@ -33,6 +33,8 @@ Use Node.js 22.13+, 24.3+ or 26+ (required by React Native 0.88), then install a
 
 Replace partner name and app group value in `App.tsx` with your info.
 
+Optionally, set the partner once with the `INSIDER_PARTNER` environment variable instead of editing the partner name in the steps below: `INSIDER_PARTNER=<partner> npm install` (or `npm run insider:config`) saves it to three gitignored files, `src/insider/config.generated.ts`, `android/insider.properties` and `ios/Insider.generated.xcconfig`, which the app, Gradle and Xcode read. A saved partner wins over the one written in `App.tsx`, `android/app/build.gradle` and `Info.plist`; later runs without the variable keep it. Rebuild the native app after changing it.
+
 Note: Can easily find the warnings added as comments by searching the `FIXME-INSIDER` key in the project and you can quickly make the necessary arrangements for the project.
 
 ### Android
@@ -46,7 +48,7 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 
 1. Go to the iOS folder with terminal and run the `pod install` command. The Insider iOS SDK comes from the [Insider-iOS-SDK](https://github.com/useinsider/Insider-iOS-SDK) Swift package: `pod install` links it into the app and both notification extensions, so the extensions need no pods in the `Podfile`.
 2. Open XCode and check the app group and bundle identifier for all targets.
-3. Replace `insider` URL type in main target Info -> URL Types with your partner name. (This step is important to add test device with QR or Email in the panel.)
+3. Replace `insider` URL type in main target Info -> URL Types with your partner name. Its default value is `insider$(INSIDER_PARTNER:default=your_partner_name)`: replace `your_partner_name`, or the whole value. (This step is important to add test device with QR or Email in the panel.)
 4. Change the app group value in `InsiderNotificationService/NotificationService.swift` and `InsiderNotificationContent/NotificationViewController.swift` files.
 5. And run project with XCode. 
 

@@ -79,3 +79,7 @@ docs/superpowers/
 
 # Local Claude Code state
 .claude/
+
+src/insider/config.generated.ts
+android/insider.properties
+ios/Insider.generated.xcconfig

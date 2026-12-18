@@ -35,7 +35,7 @@
 			<string>insider</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>insideryour_partner_name</string>
+				<string>insider$(INSIDER_PARTNER:default=your_partner_name)</string>
 			</array>
 		</dict>
 	</array>
