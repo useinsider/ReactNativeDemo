@@ -1,5 +1,16 @@
 import React from 'react';
-import { Alert, FlatList, StyleSheet, Text, TouchableHighlight, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  FlatList,
+  Image,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableHighlight,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import renderer, { act } from 'react-test-renderer';
 
 jest.mock('react-native-safe-area-context', () => require('../test-utils/insiderMocks').safeAreaModule());
@@ -17,6 +28,10 @@ jest.mock('react-native-insider', () => ({
 import Insider from 'react-native-insider';
 import AppCards from '../src/insider/AppCards';
 import { colors } from '../src/theme';
+
+// React Native loads a component on first access, which takes seconds on a cold Jest cache: do it
+// here, not inside the first test's timeout.
+[FlatList, Image, Modal, ScrollView, Text, TouchableHighlight, TouchableOpacity, View].forEach(Boolean);
 
 function makeCard(id: string, isRead: boolean): any {
   return {
